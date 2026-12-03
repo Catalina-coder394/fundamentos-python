@@ -1,0 +1,71 @@
+# Nombre Johanna Catalina Bustos  
+# Grupo 213022B_2204
+# Programa Ingenieria de sistemas 
+# Código Fuente: Catalina Bustos 
+
+
+
+# ==============================================================================
+# R3: MÓDULO DE LÓGICA DE NEGOCIO (Cálculo de precio y aplicación de descuento)
+# ==============================================================================
+def calcular_precio_final(producto, categoria_objetivo, umbral_precio):
+    # Extraemos los 3 datos de la fila del producto según el formato establecido
+    nombre, categoria, precio_base = producto
+
+    # Evaluamos simultáneamente las dos condiciones de la promoción:
+    # 1. Que pertenezca a la categoría objetivo (ignorando mayúsculas/minúsculas)
+    # 2. Que su precio base sea estrictamente mayor al umbral establecido
+    if categoria.lower() == categoria_objetivo.lower() and precio_base > umbral_precio:
+        descuento = precio_base * 0.15  # Calculamos el 15 % de descuento
+        return precio_base - descuento  # Retornamos el precio con descuento aplicado
+
+    # Si no se cumplen ambas condiciones, se conserva y retorna el precio base original
+    return precio_base
+
+
+# ==============================================================================
+# R4: MÓDULO DE SALIDA (Presentación de resultados en consola)
+# ==============================================================================
+def mostrar_menu_con_promocion(menu, categoria_objetivo, umbral_precio):
+    # Encabezado informativo con los parámetros activos de la promoción
+    print(f"Promoción activa: 15% de descuento en '{categoria_objetivo}' mayores a ${umbral_precio:,.2f}\n")
+    print(f"{'PRODUCTO':<25} | {'PRECIO BASE':>12} | {'PRECIO FINAL':>12}")
+    print("-" * 55)
+
+    # Recorremos cada fila (producto) de la matriz del menú
+    for producto in menu:
+        nombre = producto[0]        # Columna 0: Nombre del producto
+        precio_base = producto[2]   # Columna 2: Precio base
+        
+        # Invocamos la función modular (R3) para obtener el precio final
+        precio_final = calcular_precio_final(producto, categoria_objetivo, umbral_precio)
+
+        # Imprimimos la fila alineada en columnas y con formato de moneda
+        print(f"{nombre:<25} | ${precio_base:>11,.2f} | ${precio_final:>11,.2f}")
+
+
+# ==============================================================================
+# R1: ESTRUCTURA DE DATOS (Matriz del menú con al menos 6 productos)
+# ==============================================================================
+# Formato de cada fila: [Nombre del producto, Categoría, Precio base]
+menu_restaurante = [
+    ["Hamburguesa Clásica", "Platos Fuertes", 25000],      # No aplica: supera categoría, pero no el umbral
+    ["Salmón a la Parrilla", "Platos Fuertes", 45000],     # Aplica 15 %: cumple categoría y umbral
+    ["Ensalada César", "Entradas", 18000],                 # No aplica: distinta categoría
+    ["Limonada de Coco", "Bebidas", 12000],                # No aplica: distinta categoría
+    ["Bife de Chorizo", "Platos Fuertes", 52000],          # Aplica 15 %: cumple categoría y umbral
+    ["Cheesecake de Frutos Rojos", "Postres", 16000]       # No aplica: distinta categoría
+]
+
+
+# ==============================================================================
+# R2: PARAMETRIZACIÓN DE LA PROMOCIÓN (Criterios previamente definidos)
+# ==============================================================================
+CATEGORIA_PROMO = "Platos Fuertes"  # Categoría objetivo de la promoción
+UMBRAL_MINIMO = 30000               # Precio base mínimo (debe ser mayor a este valor)
+
+
+# ==============================================================================
+# EJECUCIÓN PRINCIPAL DEL PROGRAMA
+# ==============================================================================
+mostrar_menu_con_promocion(menu_restaurante, CATEGORIA_PROMO, UMBRAL_MINIMO)
